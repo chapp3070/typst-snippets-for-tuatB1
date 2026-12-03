@@ -1,0 +1,6 @@
+*.pdf
+.agents/
+.codex/
+.github/
+.vscode/
+CLAUDE.md

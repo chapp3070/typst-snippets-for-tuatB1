@@ -1,0 +1,128 @@
+{
+  "Main template": {
+    "scope": "typst",
+    "prefix": "typ",
+    "body": [
+      "#import \"@local/typst-cover-for-B1:0.1.0\": tuat-report",
+      "#show figure: set block(breakable: true)",
+      "#show figure.caption: set text(font: (\"Arial\", \"MS Gothic\"))",
+      "#set heading(numbering: \"1.1.\")",
+      "#set text(",
+      "  font: (\"Times New Roman\", \"MS Mincho\"),",
+      "  size: 13pt,",
+      ")",
+      "#set figure(placement: top, numbering: \"1\")",
+      "#show figure.where(kind: \"code\"): set figure(placement: none)",
+      "#show heading: it => {",
+      "  set text(font: (\"Arial\", \"MS Gothic\"))",
+      "  it",
+      "  box(width: 0pt, height: 0pt)",
+      "  v(-0.65em)",
+      "}",
+      "#show strong: set text(font: (\"Arial\", \"MS Gothic\"))",
+      "#set par(first-line-indent: 1em)",
+      "#set page(numbering: \"1\")",
+      "",
+      "$0"
+    ],
+    "description": "typstのテンプレート"
+  },
+  "sub1 template": {
+    "scope": "typst",
+    "prefix": "title",
+    "body": [
+      "#align(center)[#text(size: 20pt)[${1:title}]]"
+    ],
+    "description": "typstのタイトルのテンプレート"
+  },
+  "sub2 template": {
+    "scope": "typst",
+    "prefix": "code",
+    "body": [
+      "#let include_code(path, lang: \"c\", caption: none) = {",
+      "  figure(",
+      "    align(left, block(",
+      "      fill: luma(240),",
+      "      inset: 10pt,",
+      "      radius: 4pt,",
+      "      width: 100%,",
+      "      raw(read(path), lang: lang, block: true)",
+      "    )),",
+      "    caption: caption,",
+      "    kind: \"code\",",
+      "    supplement: [ソースコード],",
+      "  )",
+      "}",
+      "",
+      "#show raw: set text(font: (\"Consolas\", \"Courier New\", \"MS Gothic\"), size: 9pt)",
+      "#show raw.where(block: true): it => {",
+      "  grid(",
+      "    columns: (auto, 1fr),",
+      "    column-gutter: 2em,",
+      "    row-gutter: 0.5em,",
+      "    ..it.lines.enumerate().map(((i, line)) => (",
+      "      align(right, text(luma(150), str(i + 1))),",
+      "      line,",
+      "    )).flatten()",
+      "  )",
+      "}",
+      "",
+      "#include_code(\"${1:../../『プログラミングI演習』/}\", caption: [${2:.c} のソースコード])"
+    ],
+    "description": "typstのコードのテンプレート"
+  },
+  "sub3 template": {
+    "scope": "typst",
+    "prefix": "imagin",
+    "body": [
+      "#figure(",
+      "caption: \"9-1の出力結果\",",
+      "supplement: \"図\",",
+      "kind: \"image\",",
+      "image(\"9-1.png\")",
+      ")"
+    ],
+    "description": "typstのタイトルのテンプレート"
+  },
+  "include_code call": {
+    "scope": "typst",
+    "prefix": "inc",
+    "body": [
+      "#include_code(\"${1:path}\", caption: [${2:caption}])"
+    ],
+    "description": "include_codeの呼び出し"
+  },
+  "sub5 template": {
+    "scope": "typst",
+    "prefix": "pro",
+    "body": [
+      "#show: tuat-report.with(",
+      "  cover-type: \"programming-report\",",
+      "  department: \"知能情報システム工学科\",",
+      "  report-title: \"レポート\",",
+      "  tasks: (",
+      "    (num: \"1\", date: \"20**/**/**\", summary: \"\"),",
+      "    (num: \"2\", date: \"\", summary: \"\"),",
+      "    (num: \"3\", date: \"\", summary: \"\"),",
+      "    (num: \"4\", date: \"\", summary: \"\"),",
+      "  ),",
+      "  submissions: (",
+      "    (type: \"初\", date: \"20**/**/**\", deadline: \"20**/**/**\"),",
+      "    (type: \"再\", date: \"\", deadline: \"\"),",
+      "  ),",
+      "  eval-instruction: \"\",",
+      "  subject: \"プログラミングⅡ演習\",",
+      "  teacher: \"演習 太郎\",",
+      "  grade: \"1\",",
+      "  semester: \"前期\",",
+      "  credits: \"2\",",
+      "  theme-number: \"第n回レポート課題\",",
+      "  theme: \"（レポートテーマ）\",",
+      "  student-id: \"12345678\",",
+      "  author: \"農工 太郎\",",
+      ")",
+      ""
+    ],
+    "description": "typst programing report"
+  }
+}
