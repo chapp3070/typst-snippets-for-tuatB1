@@ -91,38 +91,5 @@
       "#include_code(\"${1:path}\", caption: [${2:caption}])"
     ],
     "description": "include_codeの呼び出し"
-  },
-  "sub5 template": {
-    "scope": "typst",
-    "prefix": "pro",
-    "body": [
-      "#show: tuat-report.with(",
-      "  cover-type: \"programming-report\",",
-      "  department: \"知能情報システム工学科\",",
-      "  report-title: \"レポート\",",
-      "  tasks: (",
-      "    (num: \"1\", date: \"20**/**/**\", summary: \"\"),",
-      "    (num: \"2\", date: \"\", summary: \"\"),",
-      "    (num: \"3\", date: \"\", summary: \"\"),",
-      "    (num: \"4\", date: \"\", summary: \"\"),",
-      "  ),",
-      "  submissions: (",
-      "    (type: \"初\", date: \"20**/**/**\", deadline: \"20**/**/**\"),",
-      "    (type: \"再\", date: \"\", deadline: \"\"),",
-      "  ),",
-      "  eval-instruction: \"\",",
-      "  subject: \"プログラミングⅡ演習\",",
-      "  teacher: \"演習 太郎\",",
-      "  grade: \"1\",",
-      "  semester: \"前期\",",
-      "  credits: \"2\",",
-      "  theme-number: \"第n回レポート課題\",",
-      "  theme: \"（レポートテーマ）\",",
-      "  student-id: \"12345678\",",
-      "  author: \"農工 太郎\",",
-      ")",
-      ""
-    ],
-    "description": "typst programing report"
   }
 }
